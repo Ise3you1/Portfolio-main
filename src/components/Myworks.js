@@ -1,133 +1,98 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./Styles/Myworks.css";
 
-/**
- * Componente Myworks que muestra una colección de tarjetas con un efecto de animación
- * cuando la sección es visible en el viewport.
- */
-function Myworks() {
-  // Estado para determinar si la sección es visible en el viewport
-  const [isVisible, setIsVisible] = useState(false);
+const projects = [
+  {
+    name: "The Cube",
+    className: "card-back",
+    image:
+      "https://dl.dropboxusercontent.com/scl/fi/6d0lje8jjo0inn5m73d4r/Spin-Cube-Icon.jpg?rlkey=ln9ihgevc5ks336dut9efxm8a&st=gw3tkpgm&dl=0",
+    description:
+      "Mi primer juego: una serie de puzzles para encontrar la salida de un cubo en 3D. Incluye colores vibrantes y una dificultad que aumenta en cada nivel.",
+    downloadUrl:
+      "https://drive.google.com/file/d/1VDyUKHfVh4W3FxBnvZc8ovZ7w91Z4Jf7/view?usp=drive_link",
+  },
+  {
+    name: "RainRunner",
+    className: "card-2",
+    image:
+      "https://dl.dropboxusercontent.com/scl/fi/ifgoam9n5oe4uabutrhue/Rain-Runner-icon.jpg?rlkey=7r532v0sfpxyo3qnum4uma1tc&st=85ad4org&dl=0",
+    description:
+      "Mi segundo proyecto: un juego semifrenético para quienes buscan desafíos y quieren conseguir todos los puntos. Pone a prueba tus reflejos y tu visión.",
+    downloadUrl:
+      "https://drive.google.com/file/d/1eJsxccy9xF7XQv-KQQHLYLyRGjqWjzcN/view?usp=sharing",
+  },
+  {
+    name: "Suma",
+    className: "card-3",
+    description:
+      "Proyecto educativo que no llegué a terminar, pensado para niños. Practica operaciones aritméticas simples con cronómetro, respuestas de opción múltiple y una interfaz divertida inspirada en un cuaderno.",
+    downloadUrl:
+      "https://drive.google.com/file/d/1eJsxccy9xF7XQv-KQQHLYLyRGjqWjzcN/view?usp=sharing",
+  },
+];
 
-  // Referencia para el contenedor de las tarjetas
+function Myworks() {
+  const [isVisible, setIsVisible] = useState(false);
   const containerRef = useRef(null);
 
   useEffect(() => {
-    // Configuración del Intersection Observer para detectar la visibilidad del contenedor
+    const node = containerRef.current;
+    if (!node) return undefined;
+
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsVisible(entry.isIntersecting);
-      },
+      ([entry]) => setIsVisible(entry.isIntersecting),
       { threshold: 0.1 }
     );
-
-    // Iniciar la observación del contenedor
-    if (containerRef.current) {
-      observer.observe(containerRef.current);
-    }
-
-    // Limpiar el observer cuando el componente se desmonte
-    return () => {
-      if (containerRef.current) {
-        observer.unobserve(containerRef.current);
-      }
-    };
+    observer.observe(node);
+    return () => observer.unobserve(node);
   }, []);
 
   return (
-    <div id="work" className="work-container">
-      {/* Contenedor de las tarjetas con animación condicional */}
+    <section id="work" className="work-container" aria-label="Mis proyectos">
+      <img
+        className="account-notice-image"
+        src={`${process.env.PUBLIC_URL}/google-play-suspendido.svg`}
+        alt="Cuenta de Google Play suspendida por falta de uso. Puedes probar mis proyectos descargando sus APK desde los enlaces de esta sección."
+      />
+      <p className="apk-compatibility-note">
+        Estos APK son versiones antiguas. Para instalarlos y probarlos, se
+        recomienda usar Android 12, 13 o 14.
+      </p>
+
       <div
         className={`card-container ${isVisible ? "animate-cards" : ""}`}
         ref={containerRef}
       >
-        {/* Tarjeta 1 */}
-        <div className="card card-back">
-          <img
-            src="https://dl.dropboxusercontent.com/scl/fi/6d0lje8jjo0inn5m73d4r/Spin-Cube-Icon.jpg?rlkey=ln9ihgevc5ks336dut9efxm8a&st=gw3tkpgm&dl=0"
-            alt="Spin Cube 3D"
-          />
-          <i className="bi bi-suit-spade-fill card-icon-top-left"></i>
-          <i className="bi bi-suit-spade-fill card-icon-bottom-right"></i>
-          <div className="card-icon">
-            <i className="bi bi-controller"></i>
-          </div>
-          <h2>
-            <strong>Spin Cube 3D</strong>
-          </h2>
-          <p>
-            Spin Cube 3D is a challenging 3D puzzle game that will test your
-            mental agility and coordination.
-          </p>
-          <a
-            href="https://play.google.com/store/apps/details?id=com.IseeDevGames.SpinCube3DPuzzle"
-            className="button"
-          >
-            More Information
-            <span className="material-symbols-outlined"></span>
-          </a>
-        </div>
-
-        {/* Tarjeta 2 */}
-        <div className="card card-2">
-          <img
-            src="https://dl.dropboxusercontent.com/scl/fi/ifgoam9n5oe4uabutrhue/Rain-Runner-icon.jpg?rlkey=7r532v0sfpxyo3qnum4uma1tc&st=85ad4org&dl=0"
-            alt="Rain Runner"
-          />
-          <i className="bi bi-suit-spade-fill card-icon-top-left"></i>
-          <i className="bi bi-suit-spade-fill card-icon-bottom-right"></i>
-          <div className="card-icon">
-            <i className="bi bi-controller"></i>
-          </div>
-          <h2>
-            <strong>Rain Runner</strong>
-          </h2>
-          <p>
-            Rain Runner is an addictive arcade game that tests your reflexes in
-            a changing environment with persistent rain and shifting seasons.
-          </p>
-          <a
-            href="https://play.google.com/store/apps/details?id=com.IseeDevGames.RainRunner"
-            className="button"
-          >
-            More Information
-            <span className="material-symbols-outlined"></span>
-          </a>
-        </div>
-
-        {
-          <div className="card card-3">
-            <img
-              src='https://dl.dropboxusercontent.com/scl/fi/30e3x8vfo4a5y54w6lutk/OIP.jpeg?rlkey=m9svqxxlmzh29tqmygy7u6liw&st=j4lol1cl&dl=0'
-              alt="Rain Runner"
-            />
-            <i className="bi bi-suit-spade-fill card-icon-top-left"></i>
-            <i className="bi bi-suit-spade-fill card-icon-bottom-right"></i>
-            <div className="card-icon">
-              <i className="bi bi-code-slash"></i>
+        {projects.map((project) => (
+          <article className={`card ${project.className}`} key={project.name}>
+            {project.image && <img src={project.image} alt={`Icono de ${project.name}`} />}
+            <i className="bi bi-suit-spade-fill card-icon-top-left" aria-hidden="true"></i>
+            <i className="bi bi-suit-spade-fill card-icon-bottom-right" aria-hidden="true"></i>
+            <div className="card-icon" aria-hidden="true">
+              <i className={`bi ${project.name === "Suma" ? "bi-journal-check" : "bi-controller"}`}></i>
             </div>
-            <h2>
-              <strong>E-Commerce</strong>
-            </h2>
-            <p>
-              Here is a sample of a simple yet functional e-commerce that meets
-              the customer's needs.
-            </p>
-            <a href="https://e-commer-y64l.onrender.com/" className="button">
-              More Information
-              <span className="material-symbols-outlined"></span>
+            <h2><strong>{project.name}</strong></h2>
+            <p>{project.description}</p>
+            <a
+              href={project.downloadUrl}
+              className="button"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Descargar APK
+              <i className="bi bi-download" aria-hidden="true"></i>
             </a>
-          </div>
-        }
+          </article>
+        ))}
 
-        {/* Tarjeta frontal */}
-        <div className="card card-front">
+        <div className="card card-front" aria-hidden="true">
           <div className="card-icon-front">
             <i className="bi bi-briefcase"></i>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

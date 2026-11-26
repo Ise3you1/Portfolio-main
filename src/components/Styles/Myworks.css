@@ -7,6 +7,35 @@ main {
   font-family: 'Roboto', sans-serif;
 }
 
+.work-container {
+  width: 100%;
+  padding: 48px 20px 80px;
+}
+
+.account-notice-image {
+  display: block;
+  width: min(100%, 900px);
+  height: auto;
+  margin: 0 auto 12px;
+  border-radius: 18px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
+}
+
+.apk-compatibility-note {
+  max-width: 900px;
+  margin: 0 auto 28px;
+  padding: 12px 18px;
+  border-left: 4px solid #f0ad4e;
+  border-radius: 8px;
+  background: rgba(255, 248, 230, 0.96);
+  color: #3d3423;
+  text-align: center;
+}
+
+.card a .bi-download {
+  margin-left: 8px;
+}
+
 /* Container that will hold the animation effect */
 .animate-cards .card-back {
   animation: slideBack 2s forwards;
@@ -50,6 +79,7 @@ main {
 
 .card-container {
   position: relative; /* Para que las tarjetas se posicionen en relación a este contenedor */
+  min-height: 560px;
 }
 
 .card {

@@ -18,12 +18,12 @@ function Buttonsbar() {
           <span>Curriculum</span>
         </div>
       </div>
-      <div className="button"  onClick={() => window.open('https://play.google.com/store/apps/dev?id=8495791852526867317','_blank','noopener,noreferrer')}>
+      <a className="button" href="#work" aria-label="Ver y descargar mis proyectos">
         <div className="icon">
-          <i className="bi bi-google-play"></i>
-          <span>Google Play</span>
+          <i className="bi bi-download"></i>
+          <span>Proyectos APK</span>
         </div>
-      </div>
+      </a>
       <div className="button"  onClick={() => window.open('https://www.linkedin.com/in/kelvin-solano-/','_blank','noopener,noreferrer')}>
         <div className="icon">
           <i className="bi bi-linkedin"></i>

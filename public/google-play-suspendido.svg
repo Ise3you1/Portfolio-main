@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title description">
+  <title id="title">Cuenta de Google Play suspendida</title>
+  <desc id="description">La cuenta está suspendida por falta de uso. Descarga los proyectos APK desde los enlaces de esta página.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#211b36"/>
+      <stop offset="1" stop-color="#3c2854"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffcf70"/>
+      <stop offset="1" stop-color="#ff8e72"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="340" rx="28" fill="url(#background)"/>
+  <circle cx="112" cy="112" r="56" fill="url(#accent)"/>
+  <path d="M112 78v42m0 22v2" fill="none" stroke="#34233d" stroke-linecap="round" stroke-width="10"/>
+  <text x="205" y="91" fill="#f4c66a" font-family="Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="3">GOOGLE PLAY</text>
+  <text x="205" y="151" fill="#ffffff" font-family="Arial, sans-serif" font-size="43" font-weight="700">Cuenta suspendida por falta de uso</text>
+  <text x="205" y="207" fill="#e9e2f1" font-family="Arial, sans-serif" font-size="25">Puedes probar mis proyectos descargando sus APK desde estos enlaces.</text>
+  <rect x="205" y="246" width="305" height="48" rx="24" fill="#ffffff" fill-opacity="0.12"/>
+  <text x="233" y="278" fill="#ffffff" font-family="Arial, sans-serif" font-size="20" font-weight="700">THE CUBE · RAINRUNNER · SUMA</text>
+</svg>
